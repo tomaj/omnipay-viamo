@@ -32,7 +32,7 @@ class CompletePurchaseRequest extends AbstractRequest
 
         $viamoSign = new ViamoSign();
 
-        if ($viamoSign->sign($input, $this->getKey1()) != strtoupper($inputData['SIG'])) {
+        if (!hash_equals($viamoSign->sign($input, $this->getKey1()), strtoupper((string) $inputData['SIG']))) {
             return [
                 'RES' => 'ERROR',
                 'vs' => $inputData['VS'],
@@ -66,7 +66,7 @@ class CompletePurchaseRequest extends AbstractRequest
         return $this->getParameter('key1');
     }
 
-    public function setKey1($value)
+    public function setKey1(#[\SensitiveParameter] $value)
     {
         return $this->setParameter('key1', $value);
     }
@@ -76,7 +76,7 @@ class CompletePurchaseRequest extends AbstractRequest
         return $this->getParameter('key2');
     }
 
-    public function setKey2($value)
+    public function setKey2(#[\SensitiveParameter] $value)
     {
         return $this->setParameter('key2', $value);
     }

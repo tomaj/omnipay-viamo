@@ -29,12 +29,12 @@ class WebhookRequest extends AbstractRequest
         return $this->getParameter('key1');
     }
 
-    public function setKey1($value)
+    public function setKey1(#[\SensitiveParameter] $value)
     {
         return $this->setParameter('key1', $value);
     }
 
-    public function setKey2($value)
+    public function setKey2(#[\SensitiveParameter] $value)
     {
         return $this->setParameter('key2', $value);
     }
@@ -94,7 +94,8 @@ class WebhookRequest extends AbstractRequest
 
         $viamoSign = new ViamoSign();
 
-        if ($viamoSign->sign($textToSign, $this->getKey2()) !== strtoupper($json['signature']['sign'])) {
+        $signature = $json['signature']['sign'];
+        if (!is_string($signature) || !hash_equals($viamoSign->sign($textToSign, $this->getKey2()), strtoupper($signature))) {
             return $this->response = new WebhookResponse($this, ['success' => false, 'error' => 'Wrong signature', 'vs' => $payment['vs'], 'payment_id' => $payment['id'], 'notification_id' => $notificationId]);
         }
         if ($payment['result'] != 'OK') {

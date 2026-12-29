@@ -3,6 +3,7 @@
 namespace Omnipay\Viamo\Message;
 
 use Endroid\QrCode\Writer\PngWriter;
+use Omnipay\Common\Exception\InvalidRequestException;
 use Omnipay\Common\Message\AbstractRequest;
 use Omnipay\Viamo\Core\ViamoSign;
 use Endroid\QrCode\QrCode;
@@ -30,7 +31,7 @@ class PurchaseRequest extends AbstractRequest
         return $this->getParameter('key1');
     }
 
-    public function setKey1($value)
+    public function setKey1(#[\SensitiveParameter] $value)
     {
         return $this->setParameter('key1', $value);
     }
@@ -40,7 +41,7 @@ class PurchaseRequest extends AbstractRequest
         return $this->getParameter('key2');
     }
 
-    public function setKey2($value)
+    public function setKey2(#[\SensitiveParameter] $value)
     {
         return $this->setParameter('key2', $value);
     }
@@ -189,6 +190,9 @@ class PurchaseRequest extends AbstractRequest
     {
         $paramsStrings = [];
         foreach ($params as $key => $value) {
+            if (strpos((string) $value, '*') !== false) {
+                throw new InvalidRequestException('The ' . strtolower($key) . ' parameter must not contain "*", the field separator of the Viamo request string');
+            }
             $paramsStrings[] = "{$key}:{$value}";
         }
 

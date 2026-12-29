@@ -35,7 +35,7 @@ class Gateway extends AbstractGateway
         return $this->getParameter('key1');
     }
 
-    public function setKey1($value)
+    public function setKey1(#[\SensitiveParameter] $value)
     {
         return $this->setParameter('key1', $value);
     }
@@ -45,7 +45,7 @@ class Gateway extends AbstractGateway
         return $this->getParameter('key2');
     }
 
-    public function setKey2($value)
+    public function setKey2(#[\SensitiveParameter] $value)
     {
         return $this->setParameter('key2', $value);
     }
