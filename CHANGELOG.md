@@ -39,6 +39,16 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 * **Security**: `purchase()` refuses a field value that contains `*`, the field separator of the request string, with `InvalidRequestException` instead of signing it (only `rurl` is escaped, as before), and requires `vs`, `cs` and `ss` to be numbers of at most 10 digits. **BREAKING CHANGE**: such values were accepted in 4.x; strip `*` from messages built from customer input ([#29](https://github.com/tomaj/omnipay-viamo/pull/29)).
 * **Security**: The return URL and webhook signatures are compared with `hash_equals()` in constant time instead of `!=`/`!==`; a non-string webhook signature is rejected ([#16](https://github.com/tomaj/omnipay-viamo/issues/16)).
 
+## [4.0.1] - 2026-12-29
+
+A security release for 4.x. It runs on the same PHP and dependency versions as 4.0.0. See [GHSA-7fx6-76rh-mj85](https://github.com/tomaj/omnipay-viamo/security/advisories/GHSA-7fx6-76rh-mj85).
+
+### Security
+
+* `purchase()` refuses a value that contains `*`, the field separator of the request string, with `Omnipay\Common\Exception\InvalidRequestException` instead of signing it (`rurl` is still escaped as before). Such values were accepted in 4.0.0: remove `*` from messages built from customer input.
+* The return URL and webhook signatures are compared with `hash_equals()` in constant time; a webhook signature that is not a string is rejected.
+* Merchant keys are redacted from stack traces: the `$secret` of `ViamoSign::sign()` and the value of `setKey1()`/`setKey2()` are marked `#[\SensitiveParameter]`. A key that is not a hexadecimal string still raises a PHP warning and signs as before, but the warning is now an `E_USER_WARNING` that does not carry the key. Values passed in an `initialize()` or `purchase([...])` array are not covered; set `zend.exception_ignore_args=On`.
+
 ## [4.0.0] - 2026-03-27
 
 ### Changed
@@ -86,7 +96,8 @@ Initial release. Omnipay 2 gateway for Viamo mobile payments (Slovakia):
 * `completePurchase()` verifies the `responseString` returned to the return URL (BID and AES signature with `key1`).
 * `webhook()` verifies Viamo's payment notification (signed with `key2`) and returns the variable symbol and notification id.
 
-[unreleased]: https://github.com/tomaj/omnipay-viamo/compare/4.0.0...HEAD
+[unreleased]: https://github.com/tomaj/omnipay-viamo/compare/4.0.1...HEAD
+[4.0.1]: https://github.com/tomaj/omnipay-viamo/compare/4.0.0...4.0.1
 [4.0.0]: https://github.com/tomaj/omnipay-viamo/compare/3.1.1...4.0.0
 [3.1.1]: https://github.com/tomaj/omnipay-viamo/compare/3.1.0...3.1.1
 [3.1.0]: https://github.com/tomaj/omnipay-viamo/compare/3.0.1...3.1.0

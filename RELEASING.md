@@ -30,6 +30,10 @@ The workflow then:
 
 Packagist picks the tag up through its GitHub hook; nothing is uploaded there.
 
+## Releasing a 4.x fix
+
+4.x patch releases are cut from the `4.x` branch, which has its own CI and release workflow. Move the fix into a `## [4.0.Z] - YYYY-MM-DD` section of that branch's `CHANGELOG.md`, wait for CI, then tag the branch's commit and push the tag. The workflow marks the GitHub release as the latest only while no higher version is tagged. Add the same section to `CHANGELOG.md` on `master`.
+
 ## Verifying a release
 
 ```bash

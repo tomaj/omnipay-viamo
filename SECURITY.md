@@ -10,7 +10,7 @@ Security fixes are provided for the lines below.
 | 4.x     | Yes until 5.0.0 is released, then security fixes only for six months |
 | < 4.0   | No |
 
-`master` holds the upcoming 5.0.0. When it is released, 4.x gets fixes for security vulnerabilities only, for six months after the 5.0.0 release; a fix is then released from a branch created from the `4.0.0` tag. Versions older than 4.0 do not receive security updates.
+`master` holds the upcoming 5.0.0. When it is released, 4.x gets fixes for security vulnerabilities only, for six months after the 5.0.0 release; such a fix is released from the `4.x` branch, which starts at the `4.0.0` tag. Versions older than 4.0 do not receive security updates.
 
 ## Reporting a Vulnerability
 
