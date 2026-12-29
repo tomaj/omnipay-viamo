@@ -140,7 +140,7 @@ class GatewayTest extends TestCase
         $ignoreArgs = ini_set('zend.exception_ignore_args', '0');
         set_error_handler(function ($severity, $message) {
             throw new \ErrorException($message, 0, $severity);
-        });
+        }, E_WARNING | E_USER_WARNING);
 
         $trace = '';
         try {
