@@ -41,7 +41,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 
 ## [4.0.1] - 2026-12-29
 
-A security release for 4.x. It runs on the same PHP and dependency versions as 4.0.0.
+A security release for 4.x. It runs on the same PHP and dependency versions as 4.0.0. See [GHSA-7fx6-76rh-mj85](https://github.com/tomaj/omnipay-viamo/security/advisories/GHSA-7fx6-76rh-mj85).
 
 ### Security
 
